@@ -1,23 +1,14 @@
 import shutil
 import subprocess
 
-def push(message):
-    run_git("add", ".")
-
-    run_git(
-        "commit",
-        "-m",
-        message
-    )
-
-    return run_git("push")
 
 def find_git():
     git = shutil.which("git")
 
     if git is None:
         raise RuntimeError(
-            "Git was not found. Please install Git first."
+            "Git was not found.\n"
+            "Please install Git and make sure it is available in PATH."
         )
 
     return git
@@ -33,8 +24,11 @@ def run_git(*args):
     )
 
     if result.returncode != 0:
-        raise RuntimeError(
-            result.stderr.strip()
-        )
+        error = result.stderr.strip()
 
-    return result.stdout
+        if not error:
+            error = "Git command failed."
+
+        raise RuntimeError(error)
+
+    return result.stdout.strip()

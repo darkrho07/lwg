@@ -3,6 +3,7 @@ README.md
 pyproject.toml
 src/lwg/__init__.py
 src/lwg/__main__.py
+src/lwg/auth.py
 src/lwg/cli.py
 src/lwg/git.py
 src/lwg.egg-info/PKG-INFO

@@ -1,10 +1,56 @@
 import argparse
 
+from .auth import setup_credentials
+from .git import run_git
+
+
+def init_repo(url):
+    try:
+        print("Initializing repository...")
+        run_git("init")
+
+        print("Adding files...")
+        run_git("add", ".")
+
+        print("Creating initial commit...")
+        run_git("commit", "-m", "Initial commit")
+
+        print("Setting branch to main...")
+        run_git("branch", "-M", "main")
+
+        print("Adding remote...")
+        run_git("remote", "add", "origin", url)
+
+        print("Pushing to GitHub...")
+        run_git("push", "-u", "origin", "main")
+
+        print("\n✓ Repository initialized successfully.")
+
+    except RuntimeError as error:
+        print(f"\n✗ Error:\n{error}")
+
+
+def push(message, branch):
+    try:
+        print("Adding files...")
+        run_git("add", ".")
+
+        print("Creating commit...")
+        run_git("commit", "-m", message)
+
+        print(f"Pushing to {branch}...")
+        run_git("push", "origin", branch)
+
+        print("\n✓ Push successful.")
+
+    except RuntimeError as error:
+        print(f"\n✗ Error:\n{error}")
+
 
 def main():
     parser = argparse.ArgumentParser(
         prog="lwg",
-        description="LWG - Lightweight Git"
+        description="LWG - Light Weight Git"
     )
 
     parser.add_argument(
@@ -17,50 +63,53 @@ def main():
         dest="command"
     )
 
-    subparsers.add_parser("init")
-    subparsers.add_parser("status")
-    subparsers.add_parser("log")
+    # lwg setup
+    subparsers.add_parser(
+        "setup",
+        help="Set up GitHub HTTPS credentials"
+    )
 
-    push_parser = subparsers.add_parser("push")
+    # lwg i <url>
+    init_parser = subparsers.add_parser(
+        "i",
+        help="Initialize and connect a repository"
+    )
+
+    init_parser.add_argument(
+        "url",
+        help="GitHub repository URL"
+    )
+
+    # lwg p "message" main
+    push_parser = subparsers.add_parser(
+        "p",
+        help="Add, commit and push changes"
+    )
 
     push_parser.add_argument(
         "message",
         help="Commit message"
     )
 
+    push_parser.add_argument(
+        "branch",
+        help="Branch to push to"
+    )
+
     args = parser.parse_args()
 
-    if args.command == "init":
-       from .git import run_git
+    if args.command == "setup":
+        setup_credentials()
 
-       try:
-           print("Initializing repository...")
-           output = run_git("init")
-           print(output)
-       except RuntimeError as e:
-           print(f"Error: {e}")
-   
-    elif args.command == "status":
-        from .git import run_git
+    elif args.command == "i":
+        init_repo(args.url)
 
-        try:
-           output = run_git("status", "--short")
-           print(output or "No changes.")
-        except RuntimeError as e:
-           print(f"Error: {e}")
+    elif args.command == "p":
+        push(args.message, args.branch)
 
-    elif args.command == "log":
-        print("Showing history...")
-
-    elif args.command == "push":
-       from .git import push
-
-       try:
-           print("Adding changes...")
-           output = push(args.message)
-           print(output)
-           print("✓ Successfully pushed.")
-       except RuntimeError as e:
-           print(f"Error: {e}")
     else:
         parser.print_help()
+
+
+if __name__ == "__main__":
+    main()
