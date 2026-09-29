@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: lwg
+Version: 0.1.0
+Summary: Lightweight Git - a simpler Git command-line interface
+License-Expression: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file

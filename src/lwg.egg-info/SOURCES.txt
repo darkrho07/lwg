@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+src/lwg/__init__.py
+src/lwg/__main__.py
+src/lwg/cli.py
+src/lwg/git.py
+src/lwg.egg-info/PKG-INFO
+src/lwg.egg-info/SOURCES.txt
+src/lwg.egg-info/dependency_links.txt
+src/lwg.egg-info/entry_points.txt
+src/lwg.egg-info/top_level.txt

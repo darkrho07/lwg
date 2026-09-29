@@ -1,0 +1,2 @@
+[console_scripts]
+lwg = lwg.cli:main
