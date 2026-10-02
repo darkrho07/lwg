@@ -3,10 +3,12 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lwg"
+name = "lwg-git"
 version = "0.1.0"
-description = "Light Weight Git - a simple Git CLI"
+description = "Light Weight Git - a simple Git command-line interface"
+readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
 
 [project.scripts]
 lwg = "lwg.cli:main"
