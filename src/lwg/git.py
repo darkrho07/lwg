@@ -7,8 +7,7 @@ def find_git():
 
     if git is None:
         raise RuntimeError(
-            "Git was not found.\n"
-            "Please install Git and make sure it is available in PATH."
+            "Git was not found. Please install Git first."
         )
 
     return git
@@ -26,9 +25,11 @@ def run_git(*args):
     if result.returncode != 0:
         error = result.stderr.strip()
 
-        if not error:
-            error = "Git command failed."
+        if result.stdout.strip():
+            error += f"\n{result.stdout.strip()}"
 
-        raise RuntimeError(error)
+        raise RuntimeError(
+            error or "Git command failed."
+        )
 
     return result.stdout.strip()
