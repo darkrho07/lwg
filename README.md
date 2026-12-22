@@ -4,9 +4,9 @@
 [![Python](https://img.shields.io/pypi/pyversions/lwg-git)](https://pypi.org/project/lwg-git/)
 [![License](https://img.shields.io/github/license/darkrho07/lwg)](https://github.com/darkrho07/lwg/blob/main/LICENSE)
 
-**LWG (Light Weight Git)** is a lightweight command-line tool that simplifies common Git workflows into short, easy-to-remember commands.
+**LWG (Light Weight Git)** is a lightweight command-line tool that simplifies common Git commands into short, easy-to-remember commands.
 
-Instead of repeatedly typing multiple Git commands, LWG provides a simple interface for initializing repositories, committing changes, and pushing them to a remote repository.
+Instead of repeatedly typing multiple Git commands, LWG provides a simply commands into smaller commands for initializing repositories, committing changes, and pushing them to a remote repository.
 
 ---
 
